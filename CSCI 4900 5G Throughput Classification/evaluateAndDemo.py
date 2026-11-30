@@ -224,11 +224,9 @@ def save_failure_zoom_and_replay(test_feat, y_test, y_pred, y_proba, q1, q2, mod
     plt.close()
     print(f"Saved: {zoom_path.name}")
 
-    # Optional Animated Trace Replay GIF (for Video)
     if not MAKE_GIF:
         return
     try:
-        # Animate a 60-second window around the failure case for a crisp ~12-second video clip
         a_start = max(0, start - 15)
         a_end = min(len(run_slice), a_start + 60)
         t_a = t_full[a_start:a_end]
@@ -278,7 +276,7 @@ def save_failure_zoom_and_replay(test_feat, y_test, y_pred, y_proba, q1, q2, mod
         gif_path = OUT_DIR / "trace_replay_demo.gif"
         anim.save(gif_path, writer=PillowWriter(fps=5))
         plt.close()
-        print(f"Saved: {gif_path.name} (ready for your video presentation)")
+        print(f"Saved: {gif_path.name}")
     except Exception as e:
         print(f"Skipped GIF generation ({e}). Install pillow (`pip install pillow`) to enable it.")
 
